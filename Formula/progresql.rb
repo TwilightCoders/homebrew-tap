@@ -4,6 +4,7 @@ class Progresql < Formula
   url "https://github.com/TwilightCoders/progresql/archive/refs/tags/v18.3-0.2.11.tar.gz"
   sha256 "7bf5ec0a2977856c572b9779e94a44fdcf9b1954ad04a3dc67012e2e213887ab"
   license "PostgreSQL"
+  revision 1
   head "https://github.com/TwilightCoders/progresql.git", branch: "progresql-c1"
 
   # ProgreSQL ships the same binaries (postgres, psql, pg_ctl, initdb, ...) as
@@ -35,6 +36,9 @@ class Progresql < Formula
       --with-includes=#{Formula["openssl@3"].opt_include}:#{Formula["readline"].opt_include}
       --with-libraries=#{Formula["openssl@3"].opt_lib}:#{Formula["readline"].opt_lib}
     ]
+    # Name the fork release in version(), e.g. "PostgreSQL 18.3 (ProgreSQL 0.2.11)",
+    # so tools can refuse a build older than the data it would open.
+    args << "--with-extra-version= (ProgreSQL #{version.to_s.split("-").last})"
 
     system "./configure", *args
     system "make"
@@ -49,6 +53,9 @@ class Progresql < Formula
   end
 
   test do
+    assert_match "(ProgreSQL #{version.to_s.split("-").last})",
+                 shell_output("#{bin}/postgres --version")
+
     datadir = testpath/"data"
     system bin/"initdb", "--auth=trust", "--locale=C", "--encoding=UTF8", "-D", datadir
     port = free_port
