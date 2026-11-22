@@ -1,10 +1,9 @@
 class Progresql < Formula
   desc "PostgreSQL 18 fork adding cross-partition GLOBAL UNIQUE/PK (spanning) indexes"
   homepage "https://github.com/TwilightCoders/progresql"
-  url "https://github.com/TwilightCoders/progresql/archive/refs/tags/v18.3-0.2.11.tar.gz"
-  sha256 "7bf5ec0a2977856c572b9779e94a44fdcf9b1954ad04a3dc67012e2e213887ab"
+  url "https://github.com/TwilightCoders/progresql/archive/refs/tags/v18.3-0.2.12.tar.gz"
+  sha256 "36b2bbc8c32c5d7214dcd3a1400adb641e3ca782f759fb4dfcac9b8c52f02a23"
   license "PostgreSQL"
-  revision 1
   head "https://github.com/TwilightCoders/progresql.git", branch: "progresql-c1"
 
   # ProgreSQL ships the same binaries (postgres, psql, pg_ctl, initdb, ...) as
@@ -36,7 +35,7 @@ class Progresql < Formula
       --with-includes=#{Formula["openssl@3"].opt_include}:#{Formula["readline"].opt_include}
       --with-libraries=#{Formula["openssl@3"].opt_lib}:#{Formula["readline"].opt_lib}
     ]
-    # Name the fork release in version(), e.g. "PostgreSQL 18.3 (ProgreSQL 0.2.11)",
+    # Name the fork release in version(), e.g. "PostgreSQL 18.3 (ProgreSQL 0.2.12)",
     # so tools can refuse a build older than the data it would open.
     args << "--with-extra-version= (ProgreSQL #{version.to_s.split("-").last})"
 
